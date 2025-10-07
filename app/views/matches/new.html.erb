@@ -1,0 +1,19 @@
+<h1>Record a Match</h1>
+
+<%= form_with url: matches_path, method: :post, local: true do |form| %>
+  <p>
+    <%= label_tag :winner_id, "Winner" %><br>
+    <%= select_tag "match[winner_id]", options_from_collection_for_select(@players, :id, :name) %>
+  </p>
+
+  <p>
+    <%= label_tag :loser_id, "Loser" %><br>
+    <%= select_tag "match[loser_id]", options_from_collection_for_select(@players, :id, :name) %>
+  </p>
+
+  <p>
+    <%= form.submit "Record Match" %>
+  </p>
+<% end %>
+
+<%= link_to "Back to Players", players_path %>

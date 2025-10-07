@@ -1,0 +1,26 @@
+<h1>Players</h1>
+
+<table border="1">
+  <tr>
+    <th>Name</th>
+    <th>Wins</th>
+    <th>Losses</th>
+    <th>Actions</th>
+  </tr>
+
+  <% @players.each do |player| %>
+    <tr>
+      <td><%= player.name %></td>
+      <td><%= player.total_wins %></td>
+      <td><%= player.total_losses %></td>
+      <td>
+        <%= link_to 'Delete', player_path(player), method: :delete, data: { confirm: 'Are you sure?' } %>
+      </td>
+    </tr>
+  <% end %>
+</table>
+
+<br>
+
+<%= link_to 'Add New Player', new_player_path %><br>
+<%= link_to 'Record a Match', new_match_path %>
